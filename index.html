@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Bingo</title>
+        <script src="public/js/bingo.js" defer></script>
+        <link rel="stylesheet" href="public/css/styles.css">
+    </head>
+    <body>
+        <div id="form">
+            <form id="formulario" action="">
+                <label for="nombres">Introduce los nombres de los participantes (separados por comas)</label>
+                <input type="text" id="nombres" placeholder="Nombres">
+
+                <input type="submit" onclick="generarCartones()" value="Generar cartones">
+            </form>
+        </div>
+        <div id="bingo" style="display: none;">
+            <h1>Bingo</h1>
+            <div class="bolas" id="bolas">
+
+            </div>
+            <!--<button id="boton" onclick="sacarNumero()">Sacar número</button>-->
+            <div style="display: flex; justify-content: center;">
+                <button>
+                    <span class="button_top" id="boton" onclick="sacarNumero()"> Sacar número </span>
+                </button>
+            </div>
+
+            <div class="cartones" id="cartones">
+
+            </div>
+        </div>
+    </body>
+</html>

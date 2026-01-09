@@ -1,0 +1,137 @@
+#bingo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1{
+    text-align: center;
+}
+
+.bolas{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    background-color: lightblue;
+    overflow-y: auto;
+    max-height: 380px;
+    border-radius: 8px;
+    box-shadow: inset 0 3px 5px rgba(0,0,0,0.2);
+}
+
+.bola{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 4vw;
+    height: 4vw;
+    border-radius: 50%;
+    background-color: rgb(0, 57, 163);
+    margin: 3vh;
+}
+
+.bola-interior{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.3vw;
+    font-weight: bold;
+    background-color: beige;
+    border-radius: 50%;
+    width: 2.5vw;
+    height: 2.5vw;
+}
+
+.cartones{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.carton{
+    width: 48%;
+    margin: 1vh;
+    border: 1px solid black;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+}
+
+.carton h3{
+    font-size: x-large;
+    text-align: center;
+}
+
+.numeros{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    background-color: rgb(0, 57, 163);
+}
+
+.numero{
+    margin: 0.4vw;
+    padding: 1vw;
+    width: 2vw;
+    color: white;
+    border: 1px solid white;
+    text-align: center;
+}
+
+.tocado{
+    margin: 0.4vw;
+    padding: 1vw;
+    width: 2vw;
+    color: white;
+    border: 1px solid white;
+    text-align: center;
+    background-color: lightskyblue;
+}
+
+.x{
+    margin: 0.4vw;
+    padding: 1vw;
+    width: 2vw;
+    color: white;
+    border: 1px solid white;
+    text-align: center;
+    background-color: rgb(233, 184, 112);
+}
+
+
+/** Button Styles **/
+button {
+  /* Variables */
+  --button_radius: 0.75em;
+  --button_color: beige;
+  --button_outline_color: rgb(0, 57, 163);
+  font-size: 17px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--button_radius);
+  background: var(--button_outline_color);
+  margin: 1vw;
+}
+
+.button_top {
+  display: block;
+  box-sizing: border-box;
+  border: 2px solid var(--button_outline_color);
+  border-radius: var(--button_radius);
+  padding: 0.75em 1.5em;
+  background: var(--button_color);
+  color: var(--button_outline_color);
+  transform: translateY(-0.2em);
+  transition: transform 0.1s ease;
+}
+
+button:hover .button_top {
+  /* Pull the button upwards when hovered */
+  transform: translateY(-0.33em);
+}
+
+button:active .button_top {
+  /* Push the button downwards when pressed */
+  transform: translateY(0);
+}

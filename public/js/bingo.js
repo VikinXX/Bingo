@@ -48,19 +48,21 @@ function comprobarGanador(){
 
     for(const [nombre, carton] of Object.entries(todosLosCartonesSinNull)){
         let ganador = true;
+
         for(let i = 0 ; i < carton.length ; i++){
             if(!numerosSalidos.includes(carton[i])){
                 ganador = false;
             }
+
             if(!ganador){
                 break;
             }
             
         }
+
         if(ganador){
             banderaGanador = true;
             alert("¡Tenemos un ganador! Felicidades " + nombre);
-            
         }
         
     }
@@ -140,7 +142,6 @@ function comprobarLinea(){
             for( let j = 0 ; j < carton[i].length ; j++){
 
                 if(carton[i][j] != null){
-                    console.log(carton[i][j]);
                     
                     if(!numerosSalidos.includes(carton[i][j])){
                         linea = false;
@@ -158,138 +159,22 @@ function comprobarLinea(){
     }
 }
 
-function generarCartones2(){
-    const form = document.getElementById("formulario");
+function controlarEventos(){
+    
+    const nombres = document.getElementById("nombres").value.trim().split(",");
+    if(new Set(nombres).size !== nombres.length){
+        alert("Tienes que introducir nombres distintos");
+    }else{
+        const form = document.getElementById("formulario");
 
-    form.addEventListener("submit", function(event){
-        event.preventDefault();
-        const nombres = document.getElementById("nombres").value.split(",");
+        form.removeEventListener("submit", generarCartones);
+        form.addEventListener("submit", generarCartones);
+    }
 
-        nombres.forEach(nombre => {
-            let nuevoCarton = [];
-            var limiteDeNumeros = [2, 2, 2, 2, 2, 2, 2, 2, 1];
-
-
-            // Numero para controlar las decenas 10, 20, 30, ...
-            var numControl = 1;
-            for(let i = numControl ; i < 90 ; i += 10){
-                if(i > 80){
-                    i++;
-                }
-                debugger;
-                let arrayColumna = [];
-                // Esto da un numero del 1 al 9
-                let limiteActual = Math.floor(Math.random() * (limiteDeNumeros.length + 1));
-                console.log(limiteDeNumeros);
-                let numColumna;
-                if(limiteDeNumeros.length === 1){
-                    numColumna = limiteDeNumeros[0];
-                }else{
-                    // Esto coge el numero de la columna
-                    numColumna = limiteDeNumeros[limiteActual - 1];
-                }
-                
-                // Elimina el numero de la columna para que no se repita
-                limiteDeNumeros.splice(limiteActual - 1, 1);
-
-                console.log(limiteDeNumeros);
-                
-
-                for(let j = 3 ; j > 0 ; j--){
-                    if(numColumna <= 0){
-                        arrayColumna.push(null);
-                    }else{
-                        if(Math.floor(Math.random() * 2) === 0 && numColumna < j){
-                            arrayColumna.push(null);
-                            
-                        }else{
-                            let num = Math.floor(Math.random() * (10)) + i;
-
-                            while(nuevoCarton.includes(num)){
-                                num = Math.floor(Math.random() * (10)) + i;
-                            }
-
-                            arrayColumna.push(num);
-                            numColumna--;
-                        }
-                        
-                    }
-
-                    
-                }
-                //arrayColumna = ordenarCadaColumna(arrayColumna);
-
-                nuevoCarton.push(arrayColumna);
-                if(i < 10){
-                    i--;
-                }
-            }
-            nuevoCarton = ordenarCadaColumna(nuevoCarton);
-            console.log(nuevoCarton);
-            
-            nuevoCarton = getArray3x9(nuevoCarton);
-            console.log(nuevoCarton);
-            
-            todosLosCartonesSinNull[nombre.trim()] = getNumerosDeCarton(nuevoCarton);
-            todosLosCartones[nombre.trim()] = nuevoCarton;
-
-            const divCarton = document.createElement("div");
-            divCarton.className = "carton";
-            let construccionDivs = "";
-            //for(let i = 0; nuevoCarton.length ; i++){
-            //    for( let j = 0 ; j < nuevoCarton[i].length ; j++){
-            //        if(nuevoCarton[i][j] === null){
-//
-            //        }else{
-            //            construccionDivs += "<div class='numero " + nuevoCarton[i][j] + "'>" + nuevoCarton[i][j] + "</div>";
-//
-            //        }
-            //    }
-            //}
-
-            //for(let i = 0; i < 3 ; i++){
-            //    for( let j = 0 ; j < nuevoCarton.length ; j++){
-            //        if(nuevoCarton[j][i] === null){
-            //            construccionDivs += "<div class='numero'>X</div>";
-//
-            //        }else{
-            //            construccionDivs += "<div class='numero " + nuevoCarton[j][i] + "'>" + nuevoCarton[j][i] + "</div>";
-//
-            //        }
-            //    }
-            //}
-
-            for( let i = 0 ; i < nuevoCarton.length ; i++){
-
-                for( let j = 0 ; j < nuevoCarton[i].length ; j++){
-                    if(nuevoCarton[i][j] === null){
-                        construccionDivs += "<div class='numero tocado'>X</div>";
-
-                    }else{
-                        construccionDivs += "<div class='numero " + nuevoCarton[i][j] + "'>" + nuevoCarton[i][j] + "</div>";
-
-                    }
-                }
-            }
-            
-            
-            divCarton.innerHTML = "<h3>" + nombre.trim() + "</h3><div class='numeros'>" + construccionDivs + "</div>";
-
-            document.getElementById("cartones").appendChild(divCarton);
-            
-        });
-
-    });
-
-    document.getElementById("form").style.display = "none";
-    document.getElementById("bingo").style.display = "block";
 }
 
-function generarCartones(){
-    const form = document.getElementById("formulario");
-
-    form.addEventListener("submit", function(event){
-        event.preventDefault();
+function generarCartones(event){
+    event.preventDefault();
         const nombres = document.getElementById("nombres").value.split(",");
 
         nombres.forEach(nombre => {
@@ -372,7 +257,7 @@ function generarCartones(){
 
         document.getElementById("form").style.display = "none";
         document.getElementById("bingo").style.display = "block";
-    });
+    
 }
 
 // Función auxiliar para ordenar una columna
@@ -400,15 +285,17 @@ function reiniciar(){
     partidaTerminada = false;
 
     lineaCantada = false;
-    console.log(numerosSalidos, carton, ultimoNumeroSacado, todosLosCartones, todosLosCartonesSinNull, partidaTerminada, lineaCantada);
     
     document.getElementById("bolas").replaceChildren();
     cartones = document.getElementById("cartones").replaceChildren();
-    console.log(cartones);
     
     document.getElementById("boton").onclick = sacarNumero;
     document.getElementById("boton").innerText = "Sacar número";
 
     document.getElementById("form").style.display = "block";
     document.getElementById("bingo").style.display = "none";
+
+    document.getElementById("cartones").innerHTML = "";
+    document.getElementById("formulario").removeEventListener("submit", )
+    
 }

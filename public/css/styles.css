@@ -1,3 +1,8 @@
+@font-face {
+    font-family: 'Nexa';
+    src: url('../fonts/nexa_rust_sans/NexaRustSans-Trial-Black2.ttf');
+}
+
 #bingo{
     display: flex;
     flex-direction: column;
@@ -6,6 +11,8 @@
 
 h1{
     text-align: center;
+    font-family: "Nexa";
+    font-size: 3em;
 }
 
 .bolas{
@@ -58,6 +65,7 @@ h1{
 }
 
 .carton h3{
+    font-family: "Noxa";
     font-size: x-large;
     text-align: center;
 }
